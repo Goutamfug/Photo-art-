@@ -1,77 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>AI Poster Photo Maker</title>
-
-<meta name="description" content="Create AI Poster Style Photos Online Free. Upload your photo and generate cinematic poster images.">
+<title>AI Poster Maker</title>
 
 <style>
 
 body{
 margin:0;
-font-family:Arial;
-background:#0f172a;
-color:white;
+background:#0f3d2e;
+font-family:sans-serif;
 text-align:center;
+color:white;
 }
 
-header{
-background:#020617;
+h1{
 padding:15px;
-font-size:22px;
-font-weight:bold;
 }
 
-.container{
-padding:20px;
+input{
+margin:20px;
 }
 
-.upload-box{
-border:2px dashed #22c55e;
-padding:40px;
+canvas{
+background:#0f3d2e;
 border-radius:10px;
-cursor:pointer;
 }
 
 button{
+padding:10px 20px;
 background:#22c55e;
 border:none;
-padding:12px 20px;
 color:white;
 font-size:16px;
 border-radius:6px;
-cursor:pointer;
-}
-
-.preview{
-margin-top:30px;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:15px;
-}
-
-.preview img{
-width:100%;
-border-radius:10px;
-}
-
-.poster{
-margin-top:30px;
-}
-
-.download{
 margin-top:20px;
-}
-
-footer{
-margin-top:50px;
-background:#020617;
-padding:15px;
-font-size:14px;
 }
 
 </style>
@@ -80,52 +45,27 @@ font-size:14px;
 
 <body>
 
-<header>
-
-AI Poster Photo Maker
-
-</header>
-
-<div class="container">
-
-<h2>Upload Your Photo</h2>
+<h1>AI Poster Photo Maker</h1>
 
 <input type="file" id="upload">
 
-<div class="preview" id="preview"></div>
-
-<div class="poster">
+<br>
 
 <canvas id="canvas" width="800" height="1000"></canvas>
 
-</div>
+<br>
 
-<div class="download">
-
-<button onclick="downloadPoster()">Download Poster</button>
-
-</div>
-
-</div>
-
-<footer>
-
-© 2026 AI Poster Maker | Free AI Photo Generator
-
-</footer>
+<button onclick="download()">Download Poster</button>
 
 <script>
 
 const upload=document.getElementById("upload")
-const preview=document.getElementById("preview")
 const canvas=document.getElementById("canvas")
 const ctx=canvas.getContext("2d")
 
-let uploadedImage
+let img
 
-upload.addEventListener("change",function(e){
-
-preview.innerHTML=""
+upload.onchange=function(e){
 
 const file=e.target.files[0]
 
@@ -133,23 +73,13 @@ const reader=new FileReader()
 
 reader.onload=function(){
 
-uploadedImage=new Image()
-
-uploadedImage.src=reader.result
-
-uploadedImage.onload=function(){
-
-createPoster()
-
-}
-
-for(let i=0;i<3;i++){
-
-const img=document.createElement("img")
+img=new Image()
 
 img.src=reader.result
 
-preview.appendChild(img)
+img.onload=function(){
+
+createPoster()
 
 }
 
@@ -157,28 +87,33 @@ preview.appendChild(img)
 
 reader.readAsDataURL(file)
 
-})
+}
 
 function createPoster(){
 
-ctx.fillStyle="#065f46"
+ctx.fillStyle="#0f3d2e"
 ctx.fillRect(0,0,800,1000)
 
-ctx.drawImage(uploadedImage,200,80,400,400)
+ctx.filter="blur(20px)"
+ctx.drawImage(img,0,0,800,1000)
 
-ctx.globalAlpha=0.5
-ctx.drawImage(uploadedImage,100,500,250,300)
+ctx.filter="none"
+
+ctx.drawImage(img,200,50,400,400)
+
+ctx.globalAlpha=0.7
+ctx.drawImage(img,80,500,280,350)
 
 ctx.globalAlpha=1
-ctx.drawImage(uploadedImage,450,520,250,300)
+ctx.drawImage(img,440,500,280,350)
 
 }
 
-function downloadPoster(){
+function download(){
 
 const link=document.createElement("a")
 
-link.download="ai-poster.png"
+link.download="poster.png"
 
 link.href=canvas.toDataURL()
 
@@ -189,5 +124,4 @@ link.click()
 </script>
 
 </body>
-
 </html>
